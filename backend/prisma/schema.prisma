@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Platform {
+  tiktok
+  facebook
+  instagram
+  x
+  linkedin
+}
+
+enum OutputKind {
+  text
+  image
+  video
+}
+
+enum PublishStatus {
+  pending
+  success
+  failed
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  outputs      GeneratedOutput[]
+}
+
+model Source {
+  id        String   @id @default(cuid())
+  url       String
+  title     String?
+  body      String?
+  createdAt DateTime @default(now())
+  outputs   GeneratedOutput[]
+}
+
+model GeneratedOutput {
+  id        String     @id @default(cuid())
+  platform  Platform
+  kind      OutputKind
+  text      String?
+  mediaUrl  String?
+  createdAt DateTime   @default(now())
+
+  userId    String
+  user      User       @relation(fields: [userId], references: [id])
+
+  sourceId  String
+  source    Source     @relation(fields: [sourceId], references: [id])
+
+  publishes PublishHistory[]
+}
+
+model PublishHistory {
+  id            String        @id @default(cuid())
+  outputId      String
+  output        GeneratedOutput @relation(fields: [outputId], references: [id])
+
+  platformPostId String?
+  status        PublishStatus @default(pending)
+  responseJson  Json?
+  createdAt     DateTime      @default(now())
+}

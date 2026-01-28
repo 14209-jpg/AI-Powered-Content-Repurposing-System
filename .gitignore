@@ -1,0 +1,28 @@
+# Node
+node_modules/
+**/node_modules/
+
+# Python virtual envs
+venv/
+.venv/
+**/.venv/
+
+# Env files and secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Build output
+dist/
+build/
+out/
+
+# Logs
+*.log
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,7 @@
+# Auto-detect text files and normalize to LF in repo
+* text=auto
+
+# Ensure these remain LF
+*.sh eol=lf
+*.py eol=lf
+*.md eol=lf
